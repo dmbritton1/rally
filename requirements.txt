@@ -1,0 +1,4 @@
+numpy==2.5.5
+onnxruntime==1.32.0
+ptts==0.8.4
+pyobjc-framework-AVFoundation==13.1; sys_platform == "darwin"

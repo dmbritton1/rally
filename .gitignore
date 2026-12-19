@@ -1,0 +1,9 @@
+# recordings/ holds your voice (voice.py --record). Never commit it.
+recordings/
+results/
+*.wav
+__pycache__/
+.venv/
+/stt
+.env
+.DS_Store
