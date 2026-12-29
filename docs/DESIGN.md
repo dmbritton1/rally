@@ -71,7 +71,7 @@ speaker <- same audio engine <- Phonon voice <- sentences <- language model (Oll
 | Swift helper (`stt`) | Streams audio in, words out | Apple's recognizer is Swift only |
 | Ollama | Language model | Already installed; runs apart, so a stall can't block listening |
 
-Inside Python, one thread runs audio and the policy and never waits on anything slow. Reply generation and speech synthesis run on a second thread.
+Inside Python, one thread runs audio and the policy and never waits on anything slow. Reply generation and speech synthesis run on their own threads, started fresh for each draft. [ARCHITECTURE.md](ARCHITECTURE.md) shows the current layout.
 
 **Change from Phase 2:** I recommended forking macvoice. I now reuse four of its modules unchanged (echo cancellation, VAD, voice, language model client). Its speech recognizer used about 1.2 GB [S], and Apple's shows about 73 MB [M].
 

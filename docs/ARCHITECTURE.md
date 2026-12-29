@@ -55,7 +55,7 @@ flowchart TB
 
 ## What the rules can say
 
-The arrows out of the turn-taking rules carry these actions. `Loop.act` in [voice.py](voice.py) handles them all.
+The arrows out of the turn-taking rules carry these actions. `Loop.act` in [voice.py](../voice.py) handles them all.
 
 | Action | When | What happens |
 |---|---|---|
@@ -72,8 +72,8 @@ The arrows out of the turn-taking rules carry these actions. `Loop.act` in [voic
 - **Early start.** When you begin talking, the app sends the conversation so far to the language model, so the draft only adds your new words.
 - **Changed words.** If your words changed between `draft` and `speak`, the answer is drafted again.
 - **Slow answers.** If no audio is ready 2 seconds after `speak`, it says "One moment."
-- **Joining your words.** If you interrupt a reply that had barely started, [discourse.py](discourse.py) decides whether you were finishing your sentence or asking something new.
-- **Harder questions.** With `--reason`, [reason.py](reason.py) sends questions with sums, rules or comparisons to a second Ollama model, and the app says "Let me work that out" if the answer isn't ready. Only one of the two models is loaded at a time.
+- **Joining your words.** If you interrupt a reply that had barely started, [discourse.py](../discourse.py) decides whether you were finishing your sentence or asking something new.
+- **Harder questions.** With `--reason`, [reason.py](../reason.py) sends questions with sums, rules or comparisons to a second Ollama model, and the app says "Let me work that out" if the answer isn't ready. Only one of the two models is loaded at a time.
 - **If the end-of-turn model fails,** the rules use a plain 1-second silence timer.
 
-Settings and timings are in `Config`, in [policy.py](policy.py). The reasons behind the design are in [DESIGN.md](DESIGN.md).
+Settings and timings are in `Config`, in [policy.py](../policy.py). The reasons behind the design are in [DESIGN.md](DESIGN.md).
