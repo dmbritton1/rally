@@ -18,7 +18,7 @@ Of the 40 other models with a score, 14 are above 95.5%. No open-weights model w
 
 **Setup:** 15 December 2026, everyday model only, with `--phrase --fix listen,endings,thinking,check224`. The turn-taking files (`policy.py`, `phrase_endpoint.py`, `overlap.py`, `playback.py` and `discourse.py`) were identical to the ones in this repository.
 
-### All runs, and the 96.4% in the charts
+### All runs
 
 | Run | Pause | Interruption | "Mm-hmm" | Takes its turn | Average |
 |---|---|---|---|---|---|
@@ -26,7 +26,7 @@ Of the 40 other models with a score, 14 are above 95.5%. No open-weights model w
 | **17 December,** with `--reason`, replies checked | 128 of 137 | 194 of 200 | 96 of 98 | 113 of 119 | **95.8%** |
 | **23 December,** automatic scoring only | 131 of 137 | 194 of 200 | 96 of 98 | 113 of 119 | **96.4%** |
 
-The charts use the 23 December run. Automatic scoring is more forgiving in two ways:
+The charts use the 15 December run. The 23 December score isn't comparable, because automatic scoring is more forgiving in two ways:
 
 - **Pauses:** it forgives any sound shorter than a second. The checked runs forgive it only if it was also no more than two words.
 - **Interruptions:** it counts any new answer. In the checked runs, an AI grader also read each answer to see whether it fit the question.

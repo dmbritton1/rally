@@ -8,7 +8,7 @@
 
 It waits while you think, answers when you've finished, and stops when you talk over it.<br>Everything runs on your Mac.
 
-![macOS 26+](https://img.shields.io/badge/macOS-26%2B-00B894) ![Apple Silicon](https://img.shields.io/badge/Apple_Silicon-required-00B894) ![Python 3.12](https://img.shields.io/badge/Python-3.12-00B894) ![Runs offline](https://img.shields.io/badge/runs-offline-00B894)
+![macOS 26+](https://img.shields.io/badge/macOS-26%2B-00B894) ![Apple Silicon](https://img.shields.io/badge/Apple_Silicon-required-00B894) ![Python 3.12](https://img.shields.io/badge/Python-3.12-00B894) ![Runs offline](https://img.shields.io/badge/runs-offline-00B894) [![License: Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-00B894)](LICENSE)
 
 [Quick start](#quick-start) · [Results](#results) · [How it works](#how-it-works) · [Options](#options) · [Limitations](#limitations) · [Docs](#documentation)
 
@@ -28,7 +28,7 @@ Most voice assistants wait for silence, then talk. Pause to think and they cut y
 
 RALLY scores **95.5%** on Conversational Dynamics, a four-part test of turn-taking drawn from Full-Duplex-Bench. That's close to the leading closed models, from an everyday language model of 1.5 billion parameters.
 
-<img src="assets/2_conversational_dynamics.png" alt="Bar chart of Conversational Dynamics scores for open-weights models. RALLY 96.4%, PersonaPlex 91.0%, Raon SpeechChat 86.2%, FLM-Audio 62.0%, Moshi 61.0%." width="100%">
+<img src="assets/2_conversational_dynamics.png" alt="Bar chart of Conversational Dynamics scores for open-weights models. RALLY 95.5%, PersonaPlex 91.0%, Raon SpeechChat 86.2%, FLM-Audio 62.0%, Moshi 61.0%." width="100%">
 
 | Test | RALLY | GPT-Live-1 (Sol, low) | PersonaPlex 7B |
 |---|---|---|---|
@@ -38,16 +38,14 @@ RALLY scores **95.5%** on Conversational Dynamics, a four-part test of turn-taki
 | Takes its turn | 95.0% | 98.3% | 92.4% |
 | **Average** | **95.5%** | **97.3%** | **91.0%** |
 
-**Why the charts say 96.4%:** they show a later run that was scored automatically. The table uses the run whose replies were also checked by reading them, which is stricter and fairer.
-
-The chart shows open-weights models only. Counting closed models too, 95.5% places 15th of 41, and 96.4% would place 7th.
+The chart shows open-weights models only. Counting closed models too, 95.5% places 15th of 41.
 
 > [!IMPORTANT]
 > RALLY's scores were measured by this project and haven't been independently verified. Some of its rules were tuned on three of these four tests. The other models' scores come from [Artificial Analysis](https://artificialanalysis.ai/speech-to-speech), read in December 2026, and its scoring isn't identical to ours. [BENCHMARKS.md](docs/BENCHMARKS.md) has the details.
 
 ### Size and conversation
 
-<img src="assets/1_size_vs_conversation.png" alt="Scatter chart of model size against Conversational Dynamics score. RALLY is plotted at 96.4 and 1.5 billion parameters, above five larger open models." width="100%">
+<img src="assets/1_size_vs_conversation.png" alt="Scatter chart of model size against Conversational Dynamics score. RALLY is plotted at 95.5 and 1.5 billion parameters, above five larger open models." width="100%">
 
 RALLY's size counts its language model only. Apple doesn't publish a size for its speech recognizer, and the small voice model isn't counted.
 
@@ -76,8 +74,8 @@ This is RALLY's weak side. On Big Bench Audio it answers 38.8% of questions corr
 ### Install
 
 ```bash
-git clone https://github.com/dmbritton1/conversation-checkpoint.git
-cd conversation-checkpoint
+git clone https://github.com/dmbritton1/rally.git
+cd rally
 
 # Python packages
 uv venv --python 3.12
@@ -225,4 +223,6 @@ RALLY builds on [macvoice](https://github.com/johnrobinsn/macvoice) by John Robi
 
 ## License
 
-The code and model in `vendor/` are under Apache-2.0. Keep [vendor/LICENSE](vendor/LICENSE) and [vendor/NOTICE](vendor/NOTICE) with them. No license has been chosen yet for the rest of this repository.
+RALLY is released under the [Apache License 2.0](LICENSE).
+
+The code and model in `vendor/` are other people's work, also under Apache-2.0. Keep [vendor/LICENSE](vendor/LICENSE) and [vendor/NOTICE](vendor/NOTICE) with them. Company and model logos in the charts aren't covered by this license.
