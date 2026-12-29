@@ -117,7 +117,7 @@ It says "Let me work that out" when it needs a moment. Those answers take about 
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
     mic["Microphone"] --> listen["<b>Listen</b><br/>speech detection,<br/>end-of-turn score,<br/>your words"]
     listen --> rules["<b>Decide</b><br/>turn-taking rules"]
     rules -->|you paused| draft["<b>Draft</b><br/>answer and audio,<br/>kept silent"]
