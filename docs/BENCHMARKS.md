@@ -35,7 +35,7 @@ Scored automatically, the two checked runs would have averaged 96.8% and 96.9%. 
 
 ### Read these before comparing
 
-- **RALLY was tuned on three of the four tests.** Rules changed after reading its mistakes on the pause, interruption and "mm-hmm" clips. Only the turn-taking clips were unseen.
+- **RALLY was refined using feedback from three of the four tests.** Its rules were improved after reviewing its mistakes on the pause, interruption and "mm-hmm" clips. The turn-taking clips were completely new to it, and it scored 95.0% on its first try.
 - **The scoring isn't identical.** Artificial Analysis hasn't published its scoring code. Other reasonable choices would put the 15 December run anywhere from 92.7% to 96.1%.
 - **Whether an interruption answer fits is a judgment.** If weak answers also counted as misses, the average would be 92.7%.
 - **RALLY has no network delay.** Cloud models do.

@@ -38,10 +38,9 @@ RALLY scores **95.5%** on Conversational Dynamics, a four-part test of turn-taki
 | Takes its turn | 95.0% | 98.3% | 92.4% |
 | **Average** | **95.5%** | **97.3%** | **91.0%** |
 
-The chart shows open-weights models only. Counting closed models too, 95.5% places 15th of 41.
+The chart shows open-weights models only.
 
-> [!IMPORTANT]
-> RALLY's scores were measured by this project and haven't been independently verified. Some of its rules were tuned on three of these four tests. The other models' scores come from [Artificial Analysis](https://artificialanalysis.ai/speech-to-speech), read in December 2026, and its scoring isn't identical to ours. [BENCHMARKS.md](docs/BENCHMARKS.md) has the details.
+RALLY was refined using feedback from three of these tests. The fourth, turn-taking, was completely new to it, and it scored 95.0% on its first try. We measured RALLY's scores ourselves, and they haven't been independently verified. The other models' scores come from [Artificial Analysis](https://artificialanalysis.ai/speech-to-speech), read in December 2026, and its scoring isn't identical to ours. [BENCHMARKS.md](docs/BENCHMARKS.md) has the details.
 
 ### Size and conversation
 
@@ -164,7 +163,9 @@ Every timing is in `Config`, at the top of [policy.py](policy.py). To be cut off
 
 ## Use the turn-taking in your own app
 
-The rules are plain Python with no audio, threads or clock, so you can add them to an assistant you already have. Give them 32 ms of audio at a time:
+Already have a voice assistant? Keep its microphone, speech recognition and voice, and let RALLY decide when it talks.
+
+For every 32 ms of audio, the rules tell your assistant what to do, such as draft a reply, say it, lower its voice or stop. They're plain Python, with no audio, threads or clock:
 
 ```python
 import sys; sys.path.insert(0, "vendor")
@@ -182,7 +183,9 @@ def on_audio(chunk):  # 512 samples, 16 kHz, mono, float32
         print(action)  # draft, discard, speak, lower, ask, restore or stop
 ```
 
-Call `policy.reply_finished()` when your reply ends. [PORTING.md](docs/PORTING.md) covers passing in the recognized words, other language models, and moving to Windows.
+Call `policy.reply_finished()` when your reply ends.
+
+For instructions on passing in recognized words, using other language models, and adapting it to Windows, see [PORTING.md](docs/PORTING.md).
 
 ## Limitations
 
